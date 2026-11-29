@@ -2,7 +2,7 @@
 
 Kit para correr el delegate de Claude Code (MCP `delegate-local`) contra **Bifrost oficial** (maximhq/bifrost) en vez de LiteLLM. Claude Code le manda tareas a modelos como GLM y DeepSeek, y Bifrost hace de puerta local en 127.0.0.1.
 
-Delegate: https://github.com/fegone/claude-code-delegate-local (MIT). Este kit lo fija al commit `25dbf8d511ebc87a84e8f49098e91ddbb934f9b3`.
+Delegate: https://github.com/fegone/claude-code-delegate-local (MIT). Este kit lo fija al commit `c2a802a33e33da2d404f5d19427b1006f0beddf5`.
 
 Para qué sirve el delegate, qué modelos van por Bifrost y cuáles no, y cómo agregar otro modelo: `GUIA.md`.
 
@@ -20,12 +20,19 @@ Para qué sirve el delegate, qué modelos van por Bifrost y cuáles no, y cómo 
 4. Pega en Claude Code el comando `claude mcp add` que te imprime el instalador y reinicia Claude Code.
 5. Pidele a Claude Code que use `delegate_to_local_agent` con el modelo `glm-coding-plan` y confirma que responde.
 
+## Novedades del 2026-11-29
+- El kit fija Delegate 0.8.0 en `c2a802a33e33da2d404f5d19427b1006f0beddf5`. Para usar Bifrost no hacen falta dependencias ni variables de entorno nuevas.
+- `delegate_batch` limita cada respuesta final a 900 caracteres por defecto. Usa `full=True` para quitar ese límite.
+- Las herramientas opcionales de Gemini admiten más familias mediante Antigravity. Si usas Codex, el valor predeterminado es `gpt-6.2-sol` con esfuerzo `low` y requiere Codex CLI 0.169 o posterior.
+- El monitor opcional `delegate-wait` muestra una vista previa del resultado y permite esperar tareas por etiqueta. Puedes ejecutarlo con `python delegate/delegate_wait.py` desde el directorio del kit con su entorno virtual activo.
+- Windows nativo sigue sin funcionar porque Delegate importa `fcntl`. Usa WSL2.
+
 ## Novedades del 2026-10-13
 - Hay ruta para macOS (Apple Silicon): `macos/README.md` y `macos/install.sh`.
-- El delegate sube de `916fff0` a `25dbf8d`. Se instala igual, con las mismas dependencias (`fastmcp`, `httpx`) y las mismas variables. No hay variables nuevas obligatorias.
+- El delegate subió de `916fff0` a la versión 0.7.0. Se instala igual, con las mismas dependencias (`fastmcp`, `httpx`) y las mismas variables. No hay variables nuevas obligatorias.
 - **Windows nativo no funciona.** El delegate importa `fcntl`, que solo existe en Linux y macOS, y en Windows nativo el MCP se cae al arrancar. Esto ya pasaba con el commit anterior. Usa WSL2 (`wsl/README.md`). `windows/install.ps1` queda en el repo, pero no lo uses hasta nuevo aviso.
 - Hay seis herramientas nuevas que **puedes ignorar**. `submit_codex`, `poll_codex` y `cancel_codex` trabajan con el Codex CLI y un plan de ChatGPT. Sin el CLI responden "codex binary no encontrado". `submit_dsh`, `poll_dsh` y `cancel_dsh` necesitan un lanzador que este kit no trae y responden que la lista de modelos no está disponible. Ninguna impide que el delegate arranque. Lo tuyo sigue siendo `delegate_to_local_agent` y `delegate_batch`.
-- Arreglos que reportó Edgar, en `25dbf8d`. `delegate_batch` manda un latido cada 20 s y una tarea cancelada ya no tumba el lote. `DELEGATE_BATCH_TASK_TIMEOUT=0` quita el límite. `delegate_to_provider` solo acepta loopback si no defines `DELEGATE_PROVIDER_ALLOWED_HOSTS`. Las herramientas de dsh quedan apagadas sin `DELEGATE_DSH_LAUNCHER`. `DELEGATE_FAILOVER=0` apaga el cambio automático de modelo.
+- Arreglos de la versión 0.7.0. `delegate_batch` manda un latido cada 20 s y una tarea cancelada ya no tumba el lote. `DELEGATE_BATCH_TASK_TIMEOUT=0` quita el límite. `delegate_to_provider` solo acepta loopback si no defines `DELEGATE_PROVIDER_ALLOWED_HOSTS`. Las herramientas de dsh quedan apagadas sin `DELEGATE_DSH_LAUNCHER`. `DELEGATE_FAILOVER=0` apaga el cambio automático de modelo.
 - `DELEGATE_GATEWAY_FILE` es opcional y no la necesitas. Sigue con `DELEGATE_GATEWAY=bifrost` como hasta ahora.
 - Bifrost se queda en npm `1.6.3` y Docker `v2.2.4`, la versión más nueva con 14 días o más de publicada. La config de ejemplo no cambia. El comando npx ahora lleva `--transport-version v2.2.4` (detalle en Notas).
 

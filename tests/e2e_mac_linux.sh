@@ -11,7 +11,7 @@
 #   BIFROST_PORT / MOCK_PORT           default 14010 / 14011
 set -euo pipefail
 
-SHA=25dbf8d511ebc87a84e8f49098e91ddbb934f9b3
+SHA=c2a802a33e33da2d404f5d19427b1006f0beddf5
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIFROST_PORT="${BIFROST_PORT:-14010}"
 MOCK_PORT="${MOCK_PORT:-14011}"
