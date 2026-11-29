@@ -1,7 +1,7 @@
 #Requires -Version 7
 param([switch]$UseDocker, [int]$Port = 4010)
 $ErrorActionPreference = 'Stop'
-$Sha = '25dbf8d511ebc87a84e8f49098e91ddbb934f9b3'
+$Sha = 'c2a802a33e33da2d404f5d19427b1006f0beddf5'
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 
